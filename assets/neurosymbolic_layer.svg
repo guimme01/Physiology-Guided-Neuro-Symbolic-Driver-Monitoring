@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="660" rx="14" fill="#ffffff"/>
+  <text x="30" y="38" font-size="20" font-weight="700" fill="#222">PGNSF — how physiological knowledge enters training</text>
+
+  <!-- Lanes -->
+  <rect x="20" y="58" width="1160" height="190" rx="12" fill="#eaf2fc" stroke="#2a78d6" stroke-opacity="0.35"/>
+  <text x="34" y="80" font-size="13" font-weight="700" fill="#2a78d6" letter-spacing="1">NEURAL</text>
+  <rect x="20" y="274" width="1160" height="320" rx="12" fill="#fdf0e9" stroke="#eb6834" stroke-opacity="0.4"/>
+  <text x="34" y="296" font-size="13" font-weight="700" fill="#eb6834" letter-spacing="1">SYMBOLIC (Logic Tensor Network)</text>
+
+  <!-- Neural lane -->
+  <rect x="40" y="120" width="150" height="64" rx="8" fill="#fff" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="115" y="147" font-size="15" font-weight="700" text-anchor="middle" fill="#222">ECG window x</text>
+  <text x="115" y="168" font-size="12" text-anchor="middle" fill="#555">60 s @ 360 Hz</text>
+
+  <rect x="240" y="92" width="240" height="58" rx="8" fill="#fff" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="360" y="116" font-size="15" font-weight="700" text-anchor="middle" fill="#222">Backbone f<tspan font-size="11" dy="4">CNN</tspan></text>
+  <text x="360" y="138" font-size="12" text-anchor="middle" fill="#555">SE-ECG Net (STFT) · CNN–BiLSTM (raw)</text>
+
+  <rect x="240" y="166" width="240" height="58" rx="8" fill="#fff" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="360" y="190" font-size="15" font-weight="700" text-anchor="middle" fill="#222">HRV branch g<tspan font-size="11" dy="4">HRV</tspan></text>
+  <text x="360" y="212" font-size="12" text-anchor="middle" fill="#555">~86 HRV features → MLP(32) → 2</text>
+
+  <path d="M190,140 L215,140 L215,121 L238,121" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M190,164 L215,164 L215,195 L238,195" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <circle cx="540" cy="158" r="18" fill="#fff" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="540" y="165" font-size="22" text-anchor="middle" fill="#2a78d6">+</text>
+  <path d="M480,121 L520,121 L530,142" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M480,195 L520,195 L530,174" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="590" y="122" width="240" height="72" rx="8" fill="#fff" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="710" y="150" font-size="14" text-anchor="middle" fill="#222">z = f<tspan font-size="10" dy="4">CNN</tspan><tspan dy="-4">(S) + g</tspan><tspan font-size="10" dy="4">HRV</tspan><tspan dy="-4">(h)</tspan></text>
+  <text x="710" y="176" font-size="14" text-anchor="middle" fill="#222">p<tspan font-size="10" dy="4">high</tspan><tspan dy="-4"> = softmax(z)</tspan><tspan font-size="10" dy="4">1</tspan></text>
+  <path d="M558,158 L588,158" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="880" y="122" width="280" height="72" rx="8" fill="#f4f4f4" stroke="#999" stroke-dasharray="4 3"/>
+  <text x="1020" y="152" font-size="14" font-weight="700" text-anchor="middle" fill="#222">Inference: ECG only</text>
+  <text x="1020" y="174" font-size="12" text-anchor="middle" fill="#555">no rules, no baseline at test time</text>
+  <path d="M830,158 L878,158" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Grounding arrow -->
+  <path d="M710,194 L710,318" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="718" y="262" font-size="12" font-style="italic" fill="#444">grounding</text>
+
+  <!-- Symbolic lane -->
+  <rect x="40" y="320" width="170" height="54" rx="8" fill="#fff" stroke="#eb6834" stroke-width="1.5"/>
+  <text x="125" y="343" font-size="14" font-weight="700" text-anchor="middle" fill="#222">HRV of window h(x)</text>
+  <text x="125" y="363" font-size="12" text-anchor="middle" fill="#555">fold-standardized</text>
+
+  <rect x="40" y="400" width="170" height="62" rx="8" fill="#fff" stroke="#eb6834" stroke-width="1.5"/>
+  <text x="125" y="424" font-size="14" font-weight="700" text-anchor="middle" fill="#222">Subject baseline h<tspan font-size="10" dy="-6">b</tspan></text>
+  <text x="125" y="446" font-size="12" text-anchor="middle" fill="#555">Training-1 resting period</text>
+
+  <rect x="250" y="360" width="200" height="86" rx="8" fill="#fff" stroke="#eb6834" stroke-width="1.5"/>
+  <text x="350" y="386" font-size="14" font-weight="700" text-anchor="middle" fill="#222">δ<tspan font-size="10" dy="4">m</tspan><tspan dy="-4">(x) = h</tspan><tspan font-size="10" dy="4">m</tspan><tspan dy="-4">(x) − h</tspan><tspan font-size="10" dy="-6">b</tspan><tspan font-size="10" dy="10">m</tspan></text>
+  <text x="350" y="410" font-size="12" text-anchor="middle" fill="#555">change vs. the driver's own rest</text>
+  <text x="350" y="430" font-size="12" text-anchor="middle" fill="#555">m ∈ {MeanNN, RMSSD, LF/HF}</text>
+  <path d="M210,347 L230,347 L230,385 L248,385" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M210,431 L230,431 L230,420 L248,420" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="490" y="320" width="440" height="50" rx="8" fill="#fff" stroke="#eb6834" stroke-width="2"/>
+  <text x="710" y="351" font-size="15" font-weight="700" text-anchor="middle" fill="#222">HighLoad(x) := p<tspan font-size="11" dy="4">high</tspan><tspan dy="-4">(x)</tspan></text>
+
+  <rect x="490" y="392" width="440" height="130" rx="8" fill="#fff" stroke="#eb6834" stroke-width="1.5"/>
+  <text x="710" y="416" font-size="14" font-weight="700" text-anchor="middle" fill="#222">Fuzzy physiological predicates (k = 2)</text>
+  <text x="510" y="446" font-size="14" fill="#222">HR_up(x)        = σ(−k · δ<tspan font-size="10" dy="4">MeanNN</tspan><tspan dy="-4">)</tspan></text>
+  <text x="510" y="474" font-size="14" fill="#222">RMSSD_down(x) = σ(−k · δ<tspan font-size="10" dy="4">RMSSD</tspan><tspan dy="-4">)</tspan></text>
+  <text x="510" y="502" font-size="14" fill="#222">LFHF_up(x)      = σ(+k · δ<tspan font-size="10" dy="4">LF/HF</tspan><tspan dy="-4">)</tspan></text>
+  <path d="M450,420 L488,440" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Knowledge base -->
+  <rect x="960" y="320" width="200" height="202" rx="8" fill="#fff6f1" stroke="#eb6834" stroke-width="2"/>
+  <text x="1060" y="344" font-size="14" font-weight="700" text-anchor="middle" fill="#222">Knowledge base 𝒦</text>
+  <text x="972" y="370" font-size="12" fill="#222">∀x: HighLoad → HR_up</text>
+  <text x="972" y="392" font-size="12" fill="#222">∀x: HighLoad → RMSSD_down</text>
+  <text x="972" y="414" font-size="12" fill="#222">∀x: HighLoad → LFHF_up</text>
+  <line x1="972" y1="426" x2="1148" y2="426" stroke="#eb6834" stroke-opacity="0.5"/>
+  <text x="972" y="446" font-size="11.5" fill="#555">→ Reichenbach: 1 − a + a·b</text>
+  <text x="972" y="466" font-size="11.5" fill="#555">∀ p-mean error, p = 2</text>
+  <text x="1060" y="502" font-size="14" font-weight="700" text-anchor="middle" fill="#eb6834">SatAgg(𝒦) ∈ [0, 1]</text>
+  <path d="M930,345 L958,360" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M930,457 L958,440" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Loss -->
+  <rect x="640" y="540" width="520" height="44" rx="8" fill="#222"/>
+  <text x="900" y="568" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">ℒ = ℒ<tspan font-size="11" dy="4">CE</tspan><tspan dy="-4"> + λ · (1 − SatAgg(𝒦)),   λ = 0.5</tspan></text>
+  <path d="M1060,522 L1060,538" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Gradient path -->
+  <path d="M640,562 L470,562 L470,232 L540,232 L540,178" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+    <text x="456" y="540" font-size="12" font-style="italic" fill="#c0392b" text-anchor="end">∇ through p_high</text>
+  <text x="456" y="556" font-size="12" font-style="italic" fill="#c0392b" text-anchor="end">into both branches</text>
+
+  <text x="30" y="626" font-size="13" fill="#444">Soft constraints act as a <tspan font-weight="700">training-time regularizer</tspan>: physiologically inconsistent high-load predictions are penalized, but the model can still learn exceptions.</text>
+  <text x="30" y="646" font-size="12" fill="#777">Notation as in the paper (Eqs. 1–4). σ = logistic sigmoid; deviations are in standardized units relative to each subject's resting baseline.</text>
+</svg>
