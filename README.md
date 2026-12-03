@@ -334,21 +334,6 @@ Quick self-tests for the modules: `python ltn_axioms.py`, `python nsa_ecg_net.py
 * Absolute performance is modest under the strict subject-independent protocol, and lower than a logistic regression on the same HRV features.
 * Results come from a **simulator** dataset. Other scenarios, secondary tasks and real-world recordings are still needed.
 
----
-
-## 📚 Citation
-
-```bibtex
-@inproceedings{immediata2026pgnsf,
-  title     = {Physiology-Guided Neuro-Symbolic Driver Monitoring},
-  author    = {Immediata, Guido and Narducci, Fabio and Sica, Luigi Emanuele},
-  booktitle = {1st Symposium on Neurosymbolic Artificial Intelligence for Healthcare (NeSy4H 2026)},
-  address   = {Naples, Italy},
-  year      = {2026}
-}
-```
-<sub>Add the proceedings series, pages and DOI once available.</sub>
-
 ## 🙏 Acknowledgements
 
 * SE-ECG Net: Shi et al., *Transportation Research Record*, 2024
